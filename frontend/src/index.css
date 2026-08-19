@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Core Colors */
+  --background: #0b1326;
+  --surface: #0b1326;
+  --surface-dim: #0b1326;
+  --surface-container: #171f33;
+  --surface-container-low: #131b2e;
+  --surface-container-high: #222a3d;
+  --surface-container-highest: #2d3449;
+  --surface-container-lowest: #060e20;
+  --surface-bright: #31394d;
+  --surface-variant: #2d3449;
+
+  --primary: #adc6ff;
+  --primary-fixed: #d8e2ff;
+  --primary-fixed-dim: #adc6ff;
+  --primary-container: #4d8eff;
+  --on-primary: #002e6a;
+  --on-primary-container: #00285d;
+  --on-primary-fixed: #001a42;
+  --on-primary-fixed-variant: #004395;
+  --inverse-primary: #005ac2;
+
+  --secondary: #a4c9ff;
+  --secondary-fixed: #d4e3ff;
+  --secondary-fixed-dim: #a4c9ff;
+  --secondary-container: #0267b8;
+  --on-secondary: #00315d;
+  --on-secondary-container: #d6e5ff;
+  --on-secondary-fixed: #001c39;
+  --on-secondary-fixed-variant: #004883;
+
+  --tertiary: #ffb786;
+  --tertiary-fixed: #ffdcc6;
+  --tertiary-fixed-dim: #ffb786;
+  --tertiary-container: #df7412;
+  --on-tertiary: #502400;
+  --on-tertiary-container: #461f00;
+  --on-tertiary-fixed: #311400;
+  --on-tertiary-fixed-variant: #723600;
+
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error: #690005;
+  --on-error-container: #ffdad6;
+
+  --on-surface: #dae2fd;
+  --on-surface-variant: #c2c6d6;
+  --on-background: #dae2fd;
+  --inverse-surface: #dae2fd;
+  --inverse-on-surface: #283044;
+
+  --outline: #8c909f;
+  --outline-variant: #424754;
+  --surface-tint: #adc6ff;
+
+  /* Typography */
+  --font-display-lg-size: 48px;
+  --font-display-lg-lh: 56px;
+  --font-headline-lg-size: 32px;
+  --font-headline-lg-lh: 40px;
+  --font-headline-mobile-size: 24px;
+  --font-headline-mobile-lh: 32px;
+  --font-body-md-size: 16px;
+  --font-body-md-lh: 24px;
+  --font-body-sm-size: 14px;
+  --font-body-sm-lh: 20px;
+  --font-label-md-size: 12px;
+  --font-label-md-lh: 16px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-base: 8px;
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --space-gutter: 24px;
+  --space-margin-desktop: 80px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--on-surface);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Material Symbols ────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.ms-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ─── Glass Utilities ─────────────────────────────────── */
+.glass-pane {
+  background: rgba(23, 31, 51, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-pane-heavy {
+  background: rgba(11, 19, 38, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-pane-high {
+  background: rgba(23, 31, 51, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card {
+  background: rgba(19, 27, 46, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inner-glow {
+  box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Mesh Background ─────────────────────────────────── */
+.mesh-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0% 0%, #002e6a 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, #311400 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, #004395 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #0b1326 0%, #060e20 100%);
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(173, 198, 255, 0.2);
+  border-radius: 10px;
+}
+
+/* ─── Text Styles ─────────────────────────────────────── */
+.text-display-lg {
+  font-size: var(--font-display-lg-size);
+  line-height: var(--font-display-lg-lh);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-headline-lg {
+  font-size: var(--font-headline-lg-size);
+  line-height: var(--font-headline-lg-lh);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text-headline-mobile {
+  font-size: var(--font-headline-mobile-size);
+  line-height: var(--font-headline-mobile-lh);
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: var(--font-body-md-size);
+  line-height: var(--font-body-md-lh);
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-lh);
+  font-weight: 400;
+}
+
+.text-label-md {
+  font-size: var(--font-label-md-size);
+  line-height: var(--font-label-md-lh);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Animations ──────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+.animate-pulse-slow { animation: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes gaugeProgress {
+  to { stroke-dashoffset: 70; }
+}
+.gauge-animation {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  animation: gaugeProgress 2s ease-out forwards;
+}
+
+@keyframes bridgeDash {
+  to { stroke-dashoffset: -100; }
+}
+.bridge-line {
+  stroke-dasharray: 5;
+  animation: bridgeDash 20s linear infinite;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeSlideIn 0.6s ease-out forwards; }
+
+/* ─── Card Hover Effects ──────────────────────────────── */
+.card-lift {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card-hover {
+  transition: all 0.3s ease;
+}
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px);
+}
+
+/* ─── Toggle Switch ───────────────────────────────────── */
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.toggle-track.active { background: var(--primary); }
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.3s ease;
+}
+.toggle-track.active .toggle-thumb { transform: translateX(20px); }
+
+/* ─── Progress Bar ────────────────────────────────────── */
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
+  transition: width 1s ease-out;
+}
+
+/* ─── Selection ───────────────────────────────────────── */
+::selection {
+  background: rgba(173, 198, 255, 0.3);
+  color: var(--on-surface);
+}
